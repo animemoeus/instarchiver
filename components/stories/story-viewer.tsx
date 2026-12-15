@@ -38,7 +38,7 @@ export function StoryViewer({ story }: { story: Story }) {
   };
 
   return (
-    <div className="relative mx-auto aspect-[9/16] w-[min(100%,calc((100dvh-15rem)*9/16))] max-w-sm overflow-hidden rounded-xl border border-border bg-card">
+    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl border border-border bg-card">
       <MediaItem
         videoRef={videoRef}
         src={story.media}
