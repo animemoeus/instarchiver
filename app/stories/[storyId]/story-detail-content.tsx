@@ -7,7 +7,6 @@ import { useStory } from "@/hooks/use-stories";
 import { ApiError } from "@/lib/api/client";
 import { StoryViewer } from "@/components/stories/story-viewer";
 import { SimilarStories } from "@/components/stories/similar-stories";
-import { AdSlot } from "@/components/ads/ad-slot";
 import { Avatar } from "@/components/users/avatar";
 import { PrivateBadge, VerifiedBadge } from "@/components/users/verified-badge";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -242,8 +241,6 @@ export function StoryDetailContent({ storyId }: { storyId: string }) {
           </div>
         </div>
       </div>
-
-      <AdSlot variant="leaderboard" className="mt-10" enabled={Boolean(story)} />
 
       <SimilarStories storyId={storyId} />
     </div>
