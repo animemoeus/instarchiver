@@ -58,6 +58,7 @@ export interface PostMedia {
   media_url: string | null;
   thumbnail: string | null;
   media: string | null;
+  is_locked?: boolean;
   width: number | null;
   height: number | null;
   created_at: string;
@@ -70,6 +71,7 @@ export interface Post {
   thumbnail_url: string | null;
   thumbnail: string | null;
   blur_data_url: string | null;
+  is_locked?: boolean;
   width: number | null;
   height: number | null;
   caption: string | null;
@@ -92,6 +94,7 @@ export interface Story {
   thumbnail: string | null;
   blur_data_url: string | null;
   media: string | null;
+  is_locked?: boolean;
   is_flagged: boolean;
   created_at: string;
   story_created_at: string;

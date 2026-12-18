@@ -69,6 +69,6 @@ export function useLogout() {
 
   return () => {
     clearTokens();
-    queryClient.removeQueries({ queryKey: queryKeys.auth.me });
+    queryClient.clear();
   };
 }

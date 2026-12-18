@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ImageBroken } from "@phosphor-icons/react";
+import { ImageBroken, Lock } from "@phosphor-icons/react";
 import { toBlurDataUrl } from "@/lib/format";
 
 interface MediaImageProps {
@@ -14,6 +14,45 @@ interface MediaImageProps {
   sizes?: string;
   priority?: boolean;
   fit?: "cover" | "contain";
+}
+
+export function MediaLocked({
+  blurDataUrl,
+  label,
+}: {
+  blurDataUrl?: string | null;
+  label?: string;
+}) {
+  const blur = toBlurDataUrl(blurDataUrl);
+  return (
+    <div
+      role="img"
+      aria-label={label ? `${label} (private account)` : "Private account"}
+      className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 overflow-hidden bg-muted px-3 text-center"
+    >
+      {blur && (
+        <Image
+          src={blur}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="64px"
+          unoptimized
+          className="pointer-events-none scale-110 object-cover blur-xl"
+        />
+      )}
+      <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
+      <Lock
+        size={24}
+        weight="fill"
+        className="relative text-white"
+        aria-hidden="true"
+      />
+      <span className="relative text-xs font-medium text-white">
+        Private account
+      </span>
+    </div>
+  );
 }
 
 export function MediaUnavailable({ label }: { label?: string }) {

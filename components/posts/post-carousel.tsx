@@ -14,12 +14,14 @@ export function PostCarousel({
   fallbackBlur,
   alt,
   transitionName,
+  locked = false,
 }: {
   media: PostMedia[];
   fallbackSrc: string | null;
   fallbackBlur: string | null;
   alt: string;
   transitionName?: string;
+  locked?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -27,7 +29,7 @@ export function PostCarousel({
   const total = items?.length ?? 0;
 
   useEffect(() => {
-    if (!items || items.length <= 1) return;
+    if (locked || !items || items.length <= 1) return;
     const len = items.length;
     const adjacent = new Set([(index + 1) % len, (index - 1 + len) % len]);
     for (const i of adjacent) {
@@ -37,7 +39,7 @@ export function PostCarousel({
         img.src = url;
       }
     }
-  }, [items, index]);
+  }, [items, index, locked]);
 
   const goPrev = () => setIndex((i) => (i - 1 + total) % total);
   const goNext = () => setIndex((i) => (i + 1) % total);
@@ -83,6 +85,7 @@ export function PostCarousel({
         <MediaItem
           key={current.id}
           src={current.media}
+          locked={locked || current.is_locked}
           alt={slideAlt}
           blurDataUrl={current.blur_data_url ?? fallbackBlur}
           poster={current.thumbnail ?? fallbackSrc}
@@ -95,6 +98,7 @@ export function PostCarousel({
         <MediaItem
           key="fallback"
           src={fallbackSrc}
+          locked={locked}
           alt={alt}
           blurDataUrl={fallbackBlur}
           poster={fallbackSrc}
