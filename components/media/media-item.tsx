@@ -3,10 +3,11 @@
 import { useState, type ReactEventHandler, type Ref } from "react";
 import Image from "next/image";
 import { isVideoUrl, toBlurDataUrl } from "@/lib/format";
-import { MediaImage, MediaUnavailable } from "./media-image";
+import { MediaImage, MediaLocked, MediaUnavailable } from "./media-image";
 
 interface MediaItemProps {
   src: string | null | undefined;
+  locked?: boolean;
   alt: string;
   blurDataUrl?: string | null;
   sizes?: string;
@@ -23,6 +24,7 @@ interface MediaItemProps {
 
 export function MediaItem({
   src,
+  locked = false,
   alt,
   blurDataUrl,
   sizes,
@@ -37,6 +39,11 @@ export function MediaItem({
   onVolumeChange,
 }: MediaItemProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+
+  // Locked items never render real media, even if a URL slips through.
+  if (locked || (!src && blurDataUrl)) {
+    return <MediaLocked blurDataUrl={blurDataUrl} label={alt} />;
+  }
 
   if (!src || failedSrc === src) {
     return <MediaUnavailable label={alt || "Media unavailable"} />;

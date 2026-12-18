@@ -9,7 +9,7 @@ import { MediaItem } from "@/components/media/media-item";
 export function StoryViewer({ story }: { story: Story }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
-  const isVideo = isVideoUrl(story.media);
+  const isVideo = !story.is_locked && isVideoUrl(story.media);
 
   useEffect(() => {
     if (!isVideo) return;
@@ -42,6 +42,7 @@ export function StoryViewer({ story }: { story: Story }) {
       <MediaItem
         videoRef={videoRef}
         src={story.media}
+        locked={story.is_locked}
         alt={`Story by @${story.user.username}`}
         blurDataUrl={story.blur_data_url}
         poster={story.thumbnail}

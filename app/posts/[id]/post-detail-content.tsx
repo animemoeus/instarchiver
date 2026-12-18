@@ -138,6 +138,7 @@ export function PostDetailContent({ id }: { id: string }) {
             <PostCarousel
               media={post.media}
               fallbackSrc={post.thumbnail}
+              locked={post.is_locked}
               fallbackBlur={post.blur_data_url}
               alt={post.caption ?? `Post by @${post.user.username}`}
               transitionName={`post-${post.id}`}

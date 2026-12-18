@@ -21,6 +21,7 @@ export const StoryCard = memo(function StoryCard({ story }: { story: Story }) {
         <div className="absolute inset-0 overflow-hidden rounded-xl">
           <MediaItem
             src={story.thumbnail}
+            locked={story.is_locked}
             alt=""
             blurDataUrl={story.blur_data_url}
           />

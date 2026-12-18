@@ -42,7 +42,9 @@ export const PostCard = memo(function PostCard({
     : `${typeLabel} by @${post.user.username}`;
 
   const [isPreviewing, setIsPreviewing] = useState(false);
-  const previewSrc = post.variant === "video" ? post.media?.[0]?.media : null;
+  const previewSrc = post.variant === "video" && !post.is_locked
+      ? post.media?.[0]?.media
+      : null;
   const canPreview = isVideoUrl(previewSrc);
 
   return (
@@ -72,6 +74,7 @@ export const PostCard = memo(function PostCard({
         <div className="absolute inset-0 overflow-hidden rounded-xl">
           <MediaItem
             src={post.thumbnail}
+            locked={post.is_locked}
             alt=""
             blurDataUrl={post.blur_data_url}
           />
